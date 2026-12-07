@@ -146,9 +146,10 @@ mapview(combo_polys)
 oahu_poly <- moku %>% 
   dplyr::filter(Island == "Oahu") %>%
   dplyr::summarise(geometry = st_union(geom))   # dissolve
+mapview(oahu_poly, map.types = "Esri.WorldGrayCanvas")
 #### Clip
 combo_poly_oahu <-  st_intersection(combo_polys, oahu_poly)
-mapview(combo_poly_oahu)
+mapview(combo_poly_oahu, map.types = "Esri.WorldGrayCanvas")
 
 #==========================================================================================================#
 ## Part IV: Remove "soft" bottom -------------------------------------------------------------
@@ -158,14 +159,15 @@ mapview(combo_poly_oahu)
 soft_bottom <- benthic_habitat_rev %>% 
   dplyr::filter(Target_Class %in% c("soft", "unknown_soft", "land")) %>%
   dplyr::summarise(geometry = st_union(geom))
-mapview(soft_bottom)
+mapview(soft_bottom, map.types = "Esri.WorldGrayCanvas")
 
 ### 4.2 Clip out whatever is soft
 combo_poly_oahu_NoSand <- st_difference(combo_poly_oahu, soft_bottom)
-mapview(combo_poly_oahu_NoSand, zcol = "combined_class")
+mapview(combo_poly_oahu_NoSand, zcol = "combined_class", map.types = "Esri.WorldGrayCanvas")
 
 ### 4.3 HIMARC Mask - removes inlets and areas we don't need
-#### Rasterise Mask
+#### Vectorize Mask
+plot(himarc_mask)
 himarc_mask10 <- himarc_mask == 10
 himarc_mask_poly <- as.polygons(himarc_mask10)
 himarc_mask_poly_sf <- st_as_sf(himarc_mask_poly)

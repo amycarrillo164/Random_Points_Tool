@@ -106,7 +106,7 @@ NCCOS_Hab_AllMHI_Edits_8 <- NCCOS_Hab_AllMHI_Edits_7 %>%
   mutate(
     Target_Class = ifelse( 
       !grepl("coral|pavement|rock/boulder|soft|other_hard|land|artificial", Target_Class, ignore.case = TRUE),
-      "other_hard_unknown", Target_Class))
+      "unknown", Target_Class))
 
 ## 1.10	Next, use select by attribute to calculate the “Target_Class_Num” field to set priority. Used the following numbers for each classification. 
 ###	Target HIMARC habitat classes: (priority)
@@ -117,7 +117,7 @@ NCCOS_Hab_AllMHI_Edits_8 <- NCCOS_Hab_AllMHI_Edits_7 %>%
 ### 	(4) soft
 ###   (3) artificial    
 ###   (2) land    
-###   (1) other_hard_unknown    
+###   (1) unknown    
 
 ### Reclassify
 NCCOS_Hab_AllMHI_Edits_9 <- NCCOS_Hab_AllMHI_Edits_8 %>%
@@ -130,7 +130,7 @@ NCCOS_Hab_AllMHI_Edits_9 <- NCCOS_Hab_AllMHI_Edits_8 %>%
       Target_Class == "soft" ~ 4,
       Target_Class == "artificial" ~ 3,
       Target_Class == "land" ~ 2,
-      Target_Class == "other_hard_unknown" ~ 1))
+      Target_Class == "unknown" ~ 1))
 
 ## 1.11 Plot to verify
 plot(
